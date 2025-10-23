@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>practice</title>
+</head>
+<body>
+    <script>
+        //let arr = [5,6];
+        //arr.push(7);
+        //arr.unshift(4);
+        //console.log(arr);
+
+        //function getElment(arr,position){
+        //    return arr[position-1]
+        //}
+        //let arr = [1,32,4,5,76,8,6,4];
+        //console.log(getElment(arr,4))
+
+        //function arrcopy(arr){
+        //    return arr.slice(0,arr.lenght)
+        //}
+
+        
+        //let arr = [5,6,7,8,9];
+        //console.log(arrcopy(arr));
+
+        let num = 2;
+        let i = 0;
+        function isPrime(n){
+            if (n <= 1) return false;
+            if (n <= 3) return true;
+            if (n % 2 === 0 || n % 3 === 0) return false;
+            for (let k = 5; k * k <= n; k += 6){
+                if (n % k === 0 || n % (k + 2) === 0) return false;
+            }
+            return true;
+        }
+        while (i<5){
+            if (isPrime(num)){
+                console.log(num);
+                i++;
+            }
+            num++;
+        }
+
+        
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>ricket</title>
+    <style>
+      body {
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Bat Ball Stump Game</h1>
+    <button
+      onclick="
+       computerchoice = generatecomputerchoice();
+    let resultmassage = getResult('bat', computerchoice);
+    showResult('bat', computerchoice, resultmassage);">bat</button>
+    <button
+      onclick="
+        computerhoice = generatecomputerchoice();
+        resultmassage = getResult('ball', computerchoice);
+        showResult('ball', computerchoice,resultmassage);"> ball</button>
+    <button
+      onclick="
+        computerchoice = generatecomputerchoice();
+        resultmassage = getResult('stump', computerchoice);
+        showResult('stump', computerchoice, resultmassage); ">stump </button>
+    <script>
+      function generatecomputerchoice() {
+        let randomNumber = Math.random() * 3;
+        if (randomNumber > 0 && randomNumber <= 1) {
+          return "bat";
+        } else if (randomNumber > 1 && randomNumber <= 2) {
+          return "ball";
+        } else {
+          return "stump";
+        }
+        return choice;
+      }
+
+      function getResult(usermove, computermove){
+        if(usermove === 'bat'){
+          if (computermove === "bat") {
+            return "Its a tie!";
+          } else if (computermove === "ball") {
+            return "you won";
+          } else if (computermove === "stump") {
+            return "computer won";
+          }
+        } else if(usermove === 'ball'){
+          if (computermove === 'ball') {
+            return 'Its a tie!';
+          } else if(computermove === 'bat'){
+            return 'computer has won';
+          } else if(computermove === 'stump'){
+            return 'user won';
+          }
+        } else {
+          if (computermove === 'stump') {
+            return 'Its a tie!';
+        }else if(computermove === 'bat'){
+            return 'user won';
+        }else if(computermove === 'ball'){
+            return 'computer has won';
+        }
+        }
+      }
+
+      function showResult(usermove, computermove, result){
+        alert(`you have chosen ${usermove}. computer choice is ${computermove} and ${result}`);
+      }
+    </script>
+  </body>
+</html>
